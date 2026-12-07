@@ -1,885 +1,1058 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Melber Hope Foundation | Restoring Dignity &amp; Future</title>
-    <meta name="description" content="The Melber Hope Foundation provides shelter, nourishment, and education to vulnerable children and unhoused individuals.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts: Lora (Classic Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for Crisp Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Melber Hope Foundation | Restoring Dignity &amp; Future</title>
+  <meta name="description" content="The Melber Hope Foundation supports vulnerable children and unhoused individuals through nourishment, education, and community outreach." />
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Lora"', 'serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#162942',
-                            900: '#0F1E32',
-                            950: '#091320',
-                        },
-                        gold: {
-                            400: '#E5B95C',
-                            500: '#D4A33E',
-                            600: '#B88624',
-                        },
-                        cream: '#FAF9F6',
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Melber Hope Foundation | Restoring Dignity &amp; Future" />
+  <meta property="og:description" content="Supporting vulnerable children and unhoused individuals with nourishment, education, and care." />
+  <meta property="og:url" content="https://melberhopefoundation.github.io/" />
+  <meta property="og:image" content="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Melber Hope Foundation | Restoring Dignity &amp; Future" />
+  <meta name="twitter:description" content="Supporting vulnerable children and unhoused individuals with nourishment, education, and care." />
+  <meta name="twitter:image" content="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1200" />
 
-    <style>
-        /* Custom subtle scrollbar & transitions */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF9F6;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94A3B8;
-        }
-        @keyframes pulseRing {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            70% { transform: scale(1.25); opacity: 0; }
-            100% { transform: scale(1.25); opacity: 0; }
-        }
-        .play-pulse::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 9999px;
-            background-color: #D4A33E;
-            animation: pulseRing 2.2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
-            z-index: -1;
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0B192C;
+      --navy-deep: #06101D;
+      --navy-soft: #142844;
+      --gold: #C89D54;
+      --gold-light: #DFBC7D;
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+      --ink: #17202A;
+      --muted: #5A6778;
+      --border: #E5DEC9;
+      --success: #166534;
+      --danger: #B91C1C;
+      --shadow: 0 18px 45px rgba(11, 25, 44, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      letter-spacing: -0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200, 157, 84, 0.22);
+      color: var(--white);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 700;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Hero & Video Briefing */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(200, 157, 84, 0.16), transparent 48%),
+                  linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-soft) 100%);
+      color: var(--white);
+      padding: 44px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(200, 157, 84, 0.14);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 20px;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .metric-item span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Video Briefing Card */
+    .briefing-card {
+      background: var(--navy-deep);
+      border: 1px solid rgba(200, 157, 84, 0.3);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .briefing-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .video-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #050b14;
+      overflow: hidden;
+    }
+
+    .video-stage img,
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-overlay-note {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6, 16, 29, 0.92), rgba(6, 16, 29, 0.45));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      color: var(--white);
+    }
+
+    .video-overlay-note h3 {
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .video-overlay-note p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 4.5vw, 42px);
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Programs Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #e8e2d5;
+    }
+
+    .card-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .card-body h3 {
+      font-size: 25px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Donation Section */
+    .donate-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .donate-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .donate-panel {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .tier-btn {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #d5cbb4;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tier-btn.active {
+      background: var(--navy);
+      color: var(--gold-light);
+      border-color: var(--navy);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #d5cbb4;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .hint-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .pledge-summary {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: var(--ink);
+    }
+
+    .pledge-summary h4 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .pledge-summary p {
+      font-size: 13px;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
+    .info-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 36px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .tier-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    @media (min-width: 860px) {
+      .nav-links {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .donate-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+  </style>
 </head>
-<body class="bg-cream text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white">
+<body>
 
-    <!-- Top Trust Banner -->
-    <div class="bg-navy-950 text-slate-300 text-xs py-2 px-4 border-b border-white/10">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span>2026 Field Operations Active &bull; Direct Community Relief &amp; Child Welfare</span>
-            </div>
-            <div class="hidden sm:flex items-center gap-4 text-slate-400">
-                <span>100% Direct Field Allocation</span>
-                <span>&bull;</span>
-                <button type="button" onclick="openLiveChat()" class="text-gold-400 hover:underline font-medium">Speak with a Coordinator</button>
-            </div>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <strong>The Melber Hope Foundation</strong>
+          <span>Children &amp; Outreach</span>
         </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#briefing">Briefing</a>
+        <a href="#programs">Outreach</a>
+        <a href="#donate">Contributions</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline-light open-tawk-chat" data-open-tawk>Chat With Us</button>
+        <a href="#donate" class="btn btn-gold">Donate</a>
+      </div>
     </div>
+  </header>
 
-    <!-- Sticky Header Navigation -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 py-3.5 flex items-center justify-between">
-            <!-- Brand Crest & Title -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-sm group-hover:bg-navy-800 transition">
-                    <i class="fa-solid fa-hands-holding-child text-lg"></i>
-                </div>
-                <div>
-                    <span class="font-serif font-bold text-lg sm:text-xl text-navy-900 tracking-tight block leading-none">
-                        The Melber Hope
-                    </span>
-                    <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold block mt-1">
-                        Foundation
-                    </span>
-                </div>
-            </a>
+  <main id="top">
+    <!-- Hero & Video Briefing -->
+    <section class="hero" id="briefing">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Direct Humanitarian Initiative</div>
+          <h1>Restoring Dignity &amp; <em>Hope</em> for Vulnerable Lives</h1>
+          <p>
+            The Melber Hope Foundation coordinates practical support for children and unhoused individuals—focusing on daily meals, learning essentials, and direct community care.
+          </p>
 
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#video-brief" class="hover:text-navy-900 transition">Field Briefing</a>
-                <a href="#mission" class="hover:text-navy-900 transition">Our Mission</a>
-                <a href="#gallery" class="hover:text-navy-900 transition">Impact Stories</a>
-                <a href="#donate" class="hover:text-navy-900 transition">Support &amp; Giving</a>
-            </nav>
+          <div class="hero-cta-row">
+            <a href="#donate" class="btn btn-gold">Make a Contribution ($250+)</a>
+            <button type="button" class="btn btn-outline-light open-tawk-chat" data-open-tawk>Speak With Our Desk</button>
+          </div>
 
-            <!-- Action Buttons -->
-            <div class="flex items-center gap-2.5">
-                <button type="button" onclick="openLiveChat()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 text-navy-900 text-sm font-semibold hover:bg-slate-50 transition">
-                    <i class="fa-regular fa-comment-dots text-gold-600"></i>
-                    <span>Message Us</span>
-                </button>
-                <a href="#donate" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold shadow-sm transition">
-                    <span>Donate</span>
-                    <i class="fa-solid fa-arrow-right text-xs text-gold-400"></i>
-                </a>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>$250+</strong>
+              <span>Minimum Tier</span>
             </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Direct Outreach</span>
+            </div>
+            <div class="metric-item">
+              <strong>Live Desk</strong>
+              <span>Direct Coordinator</span>
+            </div>
+          </div>
         </div>
-    </header>
 
-    <!-- HERO & INSTANT VIDEO BRIEFING SPOTLIGHT -->
-    <section id="video-brief" class="relative bg-navy-900 text-white pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
-        <!-- Subtle Background Pattern -->
-        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#D4A33E 1px, transparent 1px); background-size: 28px 28px;"></div>
-        
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-            <!-- Top Editorial Intro -->
-            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4">
-                    <i class="fa-solid fa-video"></i>
-                    <span>Official Field Dispatch &amp; Mission Brief</span>
-                </div>
-                <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white mb-4">
-                    Standing Beside Every Forgotten Child &amp; Unhoused Neighbor
-                </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                    Watch our direct field update below to see how The Melber Hope Foundation delivers daily meals, safe transitional shelter, and schooling to vulnerable communities.
-                </p>
+        <div class="briefing-card">
+          <div class="briefing-header">
+            <span>FIELD BRIEFING SPOTLIGHT</span>
+            <span>OUTREACH OVERVIEW</span>
+          </div>
+          <div class="video-stage">
+            <!--
+              WHEN YOUR VIDEO IS READY:
+              1. Upload your video file (for example: briefing.mp4) to your GitHub repo.
+              2. Uncomment the <video> block below and replace briefing.mp4 with your exact filename.
+            -->
+            <!--
+            <video controls playsinline preload="metadata" poster="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1200">
+              <source src="briefing.mp4" type="video/mp4" />
+            </video>
+            -->
+            <img
+              src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Children smiling during community outreach support"
+              onerror="handleImgFallback(this, 'Children Outreach')"
+            />
+            <div class="video-overlay-note">
+              <h3>Field Video Briefing</h3>
+              <p>Our latest outreach video briefing is being finalized for upload. Use the live chat desk or review our active programs below.</p>
             </div>
-
-            <!-- PROMINENT VIDEO PLAYER CONTAINER (Ready for your MP4 or Embed) -->
-            <div class="bg-navy-950 rounded-2xl p-2 sm:p-3 border border-white/15 shadow-2xl">
-                <div id="videoContainer" class="relative aspect-video w-full rounded-xl overflow-hidden bg-slate-900 group">
-                    
-                    <!-- 
-                    ====================================================================
-                    DEVELOPER / OWNER NOTE FOR ADDING YOUR VIDEO LATER:
-                    When your video is ready, uncomment the <video> tag below (or paste 
-                    your iframe) and remove/hide the #videoPlaceholderOverlay div.
-                    ====================================================================
-                    -->
-                    <!--
-                    <video id="foundationVideo" class="w-full h-full object-cover" controls playsinline poster="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80">
-                        <source src="foundation-brief.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                    -->
-
-                    <!-- Styled Interactive Video Briefing Preview (Active until MP4 is added) -->
-                    <div id="videoPlaceholderOverlay" onclick="openVideoModal()" class="cursor-pointer relative w-full h-full flex flex-col items-center justify-center text-center p-6">
-                        <!-- Background High-Res Image with Resilient SVG Fallback -->
-                        <img 
-                            src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1400" 
-                            onerror="handleImgFallback(this, 'The Melber Hope Foundation — Field Briefing')"
-                            alt="Melber Hope Foundation community outreach and child support" 
-                            class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-700"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-navy-900/30"></div>
-
-                        <!-- Top Left Live/Status Badge -->
-                        <div class="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 bg-navy-950/85 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-200">
-                            <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
-                            <span>Director's Briefing &bull; Current Operations</span>
-                        </div>
-
-                        <!-- Center Play Button -->
-                        <div class="relative z-10 flex flex-col items-center">
-                            <button type="button" aria-label="Play Foundation Video Brief" class="play-pulse relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold-500 hover:bg-gold-400 text-navy-950 flex items-center justify-center shadow-xl transition transform group-hover:scale-110">
-                                <i class="fa-solid fa-play text-xl sm:text-2xl ml-1"></i>
-                            </button>
-                            <span class="mt-4 px-4 py-1.5 rounded-full bg-navy-950/80 backdrop-blur-sm border border-white/15 text-xs sm:text-sm font-semibold text-white tracking-wide">
-                                Click to Watch Field Briefing &amp; Allocation Overview
-                            </span>
-                        </div>
-
-                        <!-- Bottom Video Caption Bar -->
-                        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3 text-left border-t border-white/15 pt-3 text-xs text-slate-300">
-                            <div>
-                                <p class="font-semibold text-white text-sm">Message from Field Coordination</p>
-                                <p class="text-slate-300">How contributions directly fund child nutrition, shelter beds &amp; school kits.</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded bg-white/10 font-mono text-gold-400">HD &bull; Field Report</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Action Strip Directly Under Video -->
-                <div class="mt-3 px-2 py-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
-                    <div class="flex items-center gap-2.5 text-slate-300">
-                        <i class="fa-solid fa-shield-heart text-gold-400"></i>
-                        <span>Verified Humanitarian Initiative &bull; Direct Donor Transparency</span>
-                    </div>
-                    <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
-                        <button type="button" onclick="openLiveChat()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition text-xs sm:text-sm">
-                            <i class="fa-regular fa-message mr-1.5 text-gold-400"></i>Ask a Question
-                        </button>
-                        <a href="#donate" class="flex-1 sm:flex-initial text-center px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold transition text-xs sm:text-sm">
-                            Support This Mission
-                        </a>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- IMPACT METRICS STRIP -->
-    <section class="bg-white border-b border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 text-center">
-                <div class="p-3">
-                    <p class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">1,420+</p>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Children Supported Monthly</p>
-                </div>
-                <div class="p-3">
-                    <p class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">18,500</p>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Warm Meals Distributed</p>
-                </div>
-                <div class="p-3">
-                    <p class="font-serif text-3xl sm:text-4xl font-bold text-navy-900">340+</p>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Unhoused Individuals Sheltered</p>
-                </div>
-                <div class="p-3">
-                    <p class="font-serif text-3xl sm:text-4xl font-bold text-gold-600">100%</p>
-                    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">Program &amp; Field Commitment</p>
-                </div>
-            </div>
+    <!-- Outreach Programs -->
+    <section id="programs">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Current Activities</div>
+          <h2>Where Contributions Go</h2>
+          <p>Every contribution tier supports practical, on-the-ground essentials for children and individuals experiencing homelessness.</p>
         </div>
+
+        <div class="cards-3">
+          <article class="card">
+            <img
+              class="card-img"
+              src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Young students engaged in classroom learning"
+              onerror="handleImgFallback(this, 'Youth Education')"
+            />
+            <div class="card-body">
+              <div class="card-tag">Education Support</div>
+              <h3>Schooling &amp; Study Kits</h3>
+              <p>Books, notebooks, uniforms, and learning supplies so children can stay enrolled and focused in school.</p>
+              <a href="#donate" class="card-link">Support This Focus &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              class="card-img"
+              src="https://images.pexels.com/photos/6646914/pexels-photo-6646914.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Volunteers preparing food packages for community distribution"
+              onerror="handleImgFallback(this, 'Meal Distribution')"
+            />
+            <div class="card-body">
+              <div class="card-tag">Daily Nourishment</div>
+              <h3>Hot Meals &amp; Food Packs</h3>
+              <p>Nutritious meals and staple food boxes distributed directly to children and unhoused families in need.</p>
+              <a href="#donate" class="card-link">Support This Focus &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              class="card-img"
+              src="https://images.pexels.com/photos/6647021/pexels-photo-6647021.jpeg?auto=compress&cs=tinysrgb&w=900"
+              alt="Care team supporting community members with essentials"
+              onerror="handleImgFallback(this, 'Shelter & Care')"
+            />
+            <div class="card-body">
+              <div class="card-tag">Essential Relief</div>
+              <h3>Care &amp; Shelter Essentials</h3>
+              <p>Blankets, hygiene kits, and essential care items coordinated directly with our outreach team.</p>
+              <a href="#donate" class="card-link">Support This Focus &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- CORE MISSION & PROGRAMS -->
-    <section id="mission" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Our Core Pillars</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-900 mt-2 mb-4">
-                Practical Relief With Lasting Dignity
-            </h2>
-            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                The Melber Hope Foundation focuses on immediate, measurable interventions—ensuring no child goes to sleep hungry and no unhoused neighbor is left without shelter or medical care.
-            </p>
+    <!-- Donation Pledge Section -->
+    <section class="donate-section" id="donate">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Contribution Tiers</div>
+          <h2>Sponsor Outreach ($250 Minimum)</h2>
+          <p>Select a preset contribution tier or enter a custom amount from $250 up to $20,000+ to log your pledge and connect with our live chat desk.</p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Pillar 1 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative bg-navy-900">
-                    <img 
-                        src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=800" 
-                        onerror="handleImgFallback(this, 'Child Education & Nutrition')"
-                        alt="Children learning and reading together" 
-                        class="w-full h-full object-cover"
-                    >
-                    <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Child Welfare
-                    </span>
-                </div>
-                <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Education &amp; Daily Nutrition</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
-                        Providing school uniforms, textbooks, tuition sponsorships, and balanced daily meals so orphaned and underprivileged children can stay in class and thrive.
-                    </p>
-                </div>
+        <div class="donate-layout">
+          <form class="donate-panel" id="donation-form" novalidate>
+            <div class="field-group">
+              <label>Select Contribution Amount (USD)</label>
+              <div class="tier-grid" id="tier-buttons">
+                <button type="button" class="tier-btn active" data-amount="250">$250</button>
+                <button type="button" class="tier-btn" data-amount="500">$500</button>
+                <button type="button" class="tier-btn" data-amount="1000">$1,000</button>
+                <button type="button" class="tier-btn" data-amount="2500">$2,500</button>
+                <button type="button" class="tier-btn" data-amount="5000">$5,000</button>
+                <button type="button" class="tier-btn" data-amount="10000">$10,000</button>
+                <button type="button" class="tier-btn" data-amount="20000">$20,000</button>
+                <button type="button" class="tier-btn" data-amount="custom">Custom</button>
+              </div>
             </div>
 
-            <!-- Pillar 2 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative bg-navy-900">
-                    <img 
-                        src="https://images.pexels.com/photos/6994982/pexels-photo-6994982.jpeg?auto=compress&cs=tinysrgb&w=800" 
-                        onerror="handleImgFallback(this, 'Transitional Shelter & Warmth')"
-                        alt="Volunteers organizing food and relief supplies" 
-                        class="w-full h-full object-cover"
-                    >
-                    <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Street Outreach
-                    </span>
-                </div>
-                <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Transitional Shelter &amp; Warmth</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
-                        Operating safe night shelters, hygiene stations, and emergency bedding distribution for unhoused adults and displaced families across underserved districts.
-                    </p>
-                </div>
+            <div class="field-group">
+              <label for="donation-amount">Contribution Amount (USD)</label>
+              <input
+                type="number"
+                id="donation-amount"
+                name="amount"
+                min="250"
+                step="any"
+                value="250"
+                required
+              />
+              <div class="hint-note">Minimum contribution is $250. Higher amounts ($20,000 or above) are welcome.</div>
+              <div class="error-msg" id="amount-error">Please enter an amount of at least $250 USD.</div>
             </div>
 
-            <!-- Pillar 3 -->
-            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative bg-navy-900">
-                    <img 
-                        src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=800" 
-                        onerror="handleImgFallback(this, 'Essential Medical & Family Aid')"
-                        alt="Community care and humanitarian aid distribution" 
-                        class="w-full h-full object-cover"
-                    >
-                    <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
-                        Healthcare &amp; Care
-                    </span>
-                </div>
-                <div class="p-6 flex-1 flex flex-col">
-                    <h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Essential Medical &amp; Family Aid</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed flex-1">
-                        Funding pediatric checkups, clean water access, and emergency relief grants that stabilize vulnerable households before crisis forces families onto the streets.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- VISUAL IMPACT GALLERY -->
-    <section id="gallery" class="bg-slate-100/80 py-16 sm:py-20 border-y border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Moments From The Field</span>
-                    <h2 class="font-serif text-3xl font-bold text-navy-900 mt-1">Faces of Hope &amp; Resilience</h2>
-                </div>
-                <p class="text-slate-600 text-sm max-w-md">
-                    Every contribution directly supports real children and families in our care network—turning compassion into tangible daily relief.
-                </p>
+            <div class="field-group">
+              <label for="donation-frequency">Contribution Type</label>
+              <select id="donation-frequency" name="frequency">
+                <option value="One-Time" selected>One-Time Contribution</option>
+                <option value="Monthly">Monthly Support</option>
+              </select>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
-                    <img 
-                        src="https://images.pexels.com/photos/8363026/pexels-photo-8363026.jpeg?auto=compress&cs=tinysrgb&w=700" 
-                        onerror="handleImgFallback(this, 'Nutrition Drive')"
-                        alt="Young child smiling outdoors during meal program" 
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    >
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
-                        <p class="text-xs font-semibold text-gold-400">Nutrition Drive</p>
-                        <p class="text-sm font-medium">Morning Meal &amp; Wellness Check</p>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
-                    <img 
-                        src="https://images.pexels.com/photos/8422207/pexels-photo-8422207.jpeg?auto=compress&cs=tinysrgb&w=700" 
-                        onerror="handleImgFallback(this, 'Early Learning')"
-                        alt="Children engaged in classroom learning" 
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    >
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
-                        <p class="text-xs font-semibold text-gold-400">Early Learning</p>
-                        <p class="text-sm font-medium">Books &amp; School Sponsorships</p>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
-                    <img 
-                        src="https://images.pexels.com/photos/6995247/pexels-photo-6995247.jpeg?auto=compress&cs=tinysrgb&w=700" 
-                        onerror="handleImgFallback(this, 'Shelter Initiative')"
-                        alt="Community support and shelter care package" 
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    >
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
-                        <p class="text-xs font-semibold text-gold-400">Shelter Initiative</p>
-                        <p class="text-sm font-medium">Safe Housing &amp; Care Kits</p>
-                    </div>
-                </div>
-
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
-                    <img 
-                        src="https://images.pexels.com/photos/6646919/pexels-photo-6646919.jpeg?auto=compress&cs=tinysrgb&w=700" 
-                        onerror="handleImgFallback(this, 'Field Coordination')"
-                        alt="Field outreach team delivering community aid" 
-                        class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    >
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
-                        <p class="text-xs font-semibold text-gold-400">Field Coordination</p>
-                        <p class="text-sm font-medium">Direct Community Distribution</p>
-                    </div>
-                </div>
+            <div class="field-group">
+              <label for="donor-name">Full Name</label>
+              <input
+                type="text"
+                id="donor-name"
+                name="donorName"
+                placeholder="Enter your name"
+                required
+              />
             </div>
-        </div>
-    </section>
 
-    <!-- HIGH-TIER DONATION & SPONSORSHIP SECTION ($250 Minimum up to $20,000+) -->
-    <section id="donate" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
-            <div class="grid lg:grid-cols-5">
-                
-                <!-- Left Column: Patronage Context -->
-                <div class="lg:col-span-2 bg-navy-900 text-white p-8 sm:p-10 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4">
-                            Direct Sponsorship &amp; Grants
-                        </span>
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-4">
-                            Partner With The Melber Hope Foundation
-                        </h2>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                            Major gifts and sponsorships enable us to fund full classroom cohorts, bulk food procurement, and emergency shelter beds without delay.
-                        </p>
-
-                        <!-- Dynamic Impact Readout -->
-                        <div class="bg-navy-950/80 border border-white/10 rounded-2xl p-4 mb-6">
-                            <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold mb-1">Estimated Field Impact</p>
-                            <p id="impactDescription" class="text-sm text-slate-200 leading-relaxed">
-                                Provides 1 month of full nutrition, school supplies, and wellness care for 5 vulnerable children.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3 pt-6 border-t border-white/10 text-xs text-slate-300">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-gold-400"></i>
-                            <span>Minimum contribution tier starts at $250</span>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-gold-400"></i>
-                            <span>Direct video &amp; photo allocation receipt available</span>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-check text-gold-400"></i>
-                            <span>Need wire or custom transfer details? <button type="button" onclick="openLiveChat()" class="text-gold-400 underline font-semibold">Chat with us</button></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Interactive Tier Selector -->
-                <div class="lg:col-span-3 p-8 sm:p-10">
-                    <form id="donationForm" onsubmit="handleDonationSubmit(event)">
-                        <!-- Frequency Toggle -->
-                        <div class="flex items-center justify-between mb-6">
-                            <label class="text-sm font-bold text-navy-900">Select Contribution Frequency</label>
-                            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
-                                <button type="button" id="freqOnce" onclick="setFrequency('One-Time')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition">
-                                    One-Time Gift
-                                </button>
-                                <button type="button" id="freqMonthly" onclick="setFrequency('Monthly')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition">
-                                    Monthly Patron
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Preset Amount Grid ($250 to $20,000+) -->
-                        <label class="block text-sm font-bold text-navy-900 mb-3">
-                            Choose Sponsorship Tier <span class="text-slate-400 font-normal">(Minimum $250)</span>
-                        </label>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
-                            <button type="button" onclick="selectAmount(250, this)" class="tier-btn active-tier py-3.5 px-4 rounded-xl border-2 border-navy-900 bg-navy-900 text-white font-bold text-base transition text-center">
-                                $250
-                            </button>
-                            <button type="button" onclick="selectAmount(500, this)" class="tier-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 hover:border-navy-900 text-navy-900 font-bold text-base transition text-center">
-                                $500
-                            </button>
-                            <button type="button" onclick="selectAmount(1000, this)" class="tier-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 hover:border-navy-900 text-navy-900 font-bold text-base transition text-center">
-                                $1,000
-                            </button>
-                            <button type="button" onclick="selectAmount(2500, this)" class="tier-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 hover:border-navy-900 text-navy-900 font-bold text-base transition text-center">
-                                $2,500
-                            </button>
-                            <button type="button" onclick="selectAmount(5000, this)" class="tier-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 hover:border-navy-900 text-navy-900 font-bold text-base transition text-center">
-                                $5,000
-                            </button>
-                            <button type="button" onclick="selectAmount(10000, this)" class="tier-btn py-3.5 px-4 rounded-xl border-2 border-slate-200 hover:border-navy-900 text-navy-900 font-bold text-base transition text-center">
-                                $10,000
-                            </button>
-                            <button type="button" onclick="selectAmount(20000, this)" class="tier-btn col-span-2 sm:col-span-3 py-3.5 px-4 rounded-xl border-2 border-gold-500/60 bg-amber-50/60 hover:border-gold-600 text-navy-900 font-bold text-base transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-crown text-gold-600"></i>
-                                <span>$20,000 &mdash; Major Benefactor Endowment</span>
-                            </button>
-                        </div>
-
-                        <!-- Custom Amount Input ($250+) -->
-                        <div class="mb-5">
-                            <label for="customAmount" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-                                Or Enter Custom Amount ($250 or Above)
-                            </label>
-                            <div class="relative">
-                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
-                                <input 
-                                    type="number" 
-                                    id="customAmount" 
-                                    min="250" 
-                                    step="50" 
-                                    value="250"
-                                    oninput="handleCustomInput(this.value)"
-                                    class="w-full pl-9 pr-20 py-3 rounded-xl border border-slate-300 focus:border-navy-900 focus:ring-2 focus:ring-navy-900/10 outline-none font-bold text-navy-900 text-base transition"
-                                    placeholder="250"
-                                    required
-                                >
-                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">USD</span>
-                            </div>
-                            <p id="amountError" class="hidden text-xs text-rose-600 font-medium mt-1.5">
-                                <i class="fa-solid fa-circle-exclamation mr-1"></i>Minimum contribution for this portal is $250 USD.
-                            </p>
-                        </div>
-
-                        <!-- Donor Name & Email -->
-                        <div class="grid sm:grid-cols-2 gap-3 mb-6">
-                            <div>
-                                <label for="donorName" class="block text-xs font-semibold text-slate-600 mb-1">Full Name / Organization</label>
-                                <input type="text" id="donorName" required placeholder="e.g. Sarah Jenkins" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm">
-                            </div>
-                            <div>
-                                <label for="donorEmail" class="block text-xs font-semibold text-slate-600 mb-1">Email for Confirmation</label>
-                                <input type="email" id="donorEmail" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-sm">
-                            </div>
-                        </div>
-
-                        <!-- Submit CTA -->
-                        <button type="submit" id="donateSubmitBtn" class="w-full py-4 px-6 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-lock text-sm"></i>
-                            <span>Proceed With $250 One-Time Contribution</span>
-                        </button>
-                    </form>
-
-                    <!-- Confirmation State (Hidden initially) -->
-                    <div id="donationConfirmation" class="hidden text-center py-6">
-                        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4 text-2xl">
-                            <i class="fa-solid fa-check"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-navy-900 mb-2">Contribution Pledge Registered</h3>
-                        <p id="confirmationSummary" class="text-slate-600 text-sm max-w-md mx-auto leading-relaxed mb-6">
-                            Thank you for standing with The Melber Hope Foundation. A coordination representative is ready to finalize your transfer method directly.
-                        </p>
-                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-                            <button type="button" onclick="openChatWithPledge()" class="px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition">
-                                <i class="fa-regular fa-comment-dots mr-2 text-gold-400"></i>Confirm Transfer in Live Chat
-                            </button>
-                            <button type="button" onclick="resetDonationForm()" class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
-                                Modify Amount
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="field-group">
+              <label for="donor-email">Email Address</label>
+              <input
+                type="email"
+                id="donor-email"
+                name="donorEmail"
+                placeholder="you@example.com"
+                required
+              />
             </div>
-        </div>
-    </section>
 
-    <!-- DEDICATED DIRECT MESSAGING / CONTACT BANNER -->
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
-        <div class="bg-navy-900 rounded-3xl p-8 sm:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10 shadow-lg">
-            <div class="max-w-xl text-center md:text-left">
-                <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Direct Coordinator Desk</span>
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2">Have Questions Before Contributing?</h3>
-                <p class="text-slate-300 text-sm leading-relaxed">
-                    Connect directly with our foundation outreach team for wire instructions, project updates, or partnership inquiries.
-                </p>
-            </div>
-            <button type="button" onclick="openLiveChat()" class="shrink-0 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center gap-2.5">
-                <i class="fa-solid fa-comments"></i>
-                <span>Open Direct Chat Desk</span>
+            <button type="submit" class="btn btn-navy" style="width: 100%; padding: 14px 18px;">
+              Register Pledge &amp; Open Live Chat
             </button>
+
+            <div class="pledge-summary" id="pledge-summary">
+              <h4>Contribution Pledge Prepared</h4>
+              <p id="pledge-summary-text"></p>
+              <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-tawk style="width: 100%;">
+                Confirm Transfer in Live Chat
+              </button>
+            </div>
+          </form>
+
+          <div class="info-stack">
+            <div class="info-box">
+              <h3>Direct Coordinator Desk</h3>
+              <p>Have questions before contributing or need transfer coordination? Open the live chat desk and our team will respond directly.</p>
+              <button type="button" class="btn btn-navy open-tawk-chat" data-open-tawk>
+                Open Live Chat Desk
+              </button>
+            </div>
+
+            <div class="info-box">
+              <h3>Clear, Direct Communication</h3>
+              <p>Every inquiry sent through the live chat widget routes straight to our coordinator desk so you can speak with a real person rather than an automated script.</p>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- CLASSIC FOOTER -->
-    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-white/10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-navy-900 border border-white/10 flex items-center justify-center text-gold-400">
-                        <i class="fa-solid fa-hands-holding-child"></i>
-                    </div>
-                    <div>
-                        <span class="font-serif font-bold text-lg text-white block">The Melber Hope Foundation</span>
-                        <span class="text-xs text-slate-400">Restoring Dignity, Shelter &amp; Opportunity</span>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-6 text-sm">
-                    <a href="#video-brief" class="hover:text-white transition">Field Briefing</a>
-                    <a href="#mission" class="hover:text-white transition">Our Programs</a>
-                    <a href="#gallery" class="hover:text-white transition">Impact</a>
-                    <a href="#donate" class="hover:text-white transition">Donate</a>
-                    <button type="button" onclick="openLiveChat()" class="hover:text-gold-400 transition">Direct Message</button>
-                </div>
-            </div>
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>&copy; 2026 The Melber Hope Foundation. All rights reserved.</p>
-                <p>Humanitarian Relief &bull; Child Education &bull; Unhoused Shelter Support</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- =================================================================== -->
-    <!-- POP-UP VIDEO BRIEFING MODAL (Opens on Click)                      -->
-    <!-- =================================================================== -->
-    <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/90 backdrop-blur-md p-4">
-        <div class="relative w-full max-w-4xl bg-navy-900 rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-navy-950">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
-                    <h3 class="font-serif font-bold text-white text-sm sm:text-base">The Melber Hope Foundation &mdash; Official Field Briefing</h3>
-                </div>
-                <button type="button" onclick="closeVideoModal()" aria-label="Close Video Modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Modal Video Frame -->
-            <div class="aspect-video bg-black flex flex-col items-center justify-center text-center p-6 relative">
-                <!-- 
-                WHEN YOUR VIDEO FILE IS READY:
-                Replace the placeholder content inside this div with your <video controls autoplay> tag!
-                -->
-                <img 
-                    src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1200" 
-                    onerror="handleImgFallback(this, 'The Melber Hope Foundation')"
-                    alt="Foundation outreach preview" 
-                    class="absolute inset-0 w-full h-full object-cover opacity-35"
-                >
-                <div class="relative z-10 max-w-lg">
-                    <div class="w-14 h-14 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center mx-auto mb-4 text-xl">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <h4 class="font-serif text-xl sm:text-2xl font-bold text-white mb-2">Field Briefing Video Ready Slot</h4>
-                    <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                        This theatre player is configured for your direct field video briefing on our work with vulnerable children and unhoused communities.
-                    </p>
-                    <div class="flex flex-wrap justify-center gap-3">
-                        <a href="#donate" onclick="closeVideoModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
-                            Proceed to Support ($250+)
-                        </a>
-                        <button type="button" onclick="closeVideoModal(); openLiveChat();" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
-                            Message Coordinator
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--white);">The Melber Hope Foundation</strong> &mdash; Supporting children and unhoused individuals.
+      </div>
+      <div>
+        <a href="#top" style="margin-right: 16px;">Back to Top</a>
+        <a href="javascript:void(0)" class="open-tawk-chat" data-open-tawk>Live Chat</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- Subtle Non-Blocking Status Toast (Shown only if chat widget is still connecting) -->
-    <div id="chatStatusToast" class="fixed bottom-24 right-5 z-50 hidden max-w-xs bg-navy-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl border border-gold-400/40">
-        Connecting to live coordinator desk... Please tap the chat icon in the bottom-right corner if it does not open automatically.
-    </div>
+  <script>
+    function handleImgFallback(imgEl, label) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const safeLabel = encodeURIComponent(label || "Melber Hope Foundation");
+      imgEl.src =
+        "data:image/svg+xml;charset=UTF-8," +
+        "%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='500' viewBox='0 0 800 500'%3E" +
+        "%3Crect width='800' height='500' fill='%230B192C'/%3E" +
+        "%3Crect x='28' y='28' width='744' height='444' rx='18' fill='none' stroke='%23C89D54' stroke-opacity='0.45' stroke-width='2'/%3E" +
+        "%3Ctext x='400' y='235' fill='%23DFBC7D' font-family='Georgia, serif' font-size='34' text-anchor='middle'%3EThe Melber Hope Foundation%3C/text%3E" +
+        "%3Ctext x='400' y='280' fill='%23FFFFFF' fill-opacity='0.8' font-family='sans-serif' font-size='18' text-anchor='middle'%3E" + safeLabel + "%3C/text%3E" +
+        "%3C/svg%3E";
+    }
 
-    <!-- INTERACTIVE LOGIC -->
-    <script>
-        // State variables
-        let selectedAmount = 250;
-        let selectedFrequency = 'One-Time';
+    (function () {
+      const tierButtons = document.querySelectorAll("#tier-buttons .tier-btn");
+      const amountInput = document.getElementById("donation-amount");
+      const errorEl = document.getElementById("amount-error");
+      const form = document.getElementById("donation-form");
+      const summaryBox = document.getElementById("pledge-summary");
+      const summaryText = document.getElementById("pledge-summary-text");
+      const nameInput = document.getElementById("donor-name");
+      const emailInput = document.getElementById("donor-email");
+      const freqSelect = document.getElementById("donation-frequency");
 
-        // Guaranteed inline SVG fallback so no broken image icon ever appears
-        function handleImgFallback(imgElement, labelText) {
-            imgElement.onerror = null;
-            const safeLabel = encodeURIComponent(labelText || 'The Melber Hope Foundation');
-            imgElement.src = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F1E32'/%3E%3Cstop offset='100%25' stop-color='%23162942'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ccircle cx='400' cy='250' r='48' fill='%23D4A33E' fill-opacity='0.18' stroke='%23D4A33E' stroke-width='2'/%3E%3Ctext x='400' y='345' font-family='Georgia, serif' font-size='22' fill='%23FAF9F6' text-anchor='middle'%3E${safeLabel}%3C/text%3E%3Ctext x='400' y='378' font-family='sans-serif' font-size='13' fill='%23D4A33E' letter-spacing='3' text-anchor='middle'%3ETHE MELBER HOPE FOUNDATION%3C/text%3E%3C/svg%3E`;
-        }
+      let latestPledge = null;
 
-        // Impact descriptions mapped to high-tier amounts
-        function getImpactText(amount) {
-            if (amount >= 20000) {
-                return "Major Benefactor Tier: Sponsors an entire seasonal shelter wing, bulk food reserves, and full annual schooling for 80+ children.";
-            } else if (amount >= 10000) {
-                return "Underwrites mobile medical outreach, emergency shelter bedding, and 6 months of daily meals for 45 children.";
-            } else if (amount >= 5000) {
-                return "Equips a community learning center and provides comprehensive nutrition & shelter support for 25 vulnerable youth.";
-            } else if (amount >= 2500) {
-                return "Funds emergency housing placement, warm clothing kits, and school supplies for 15 displaced individuals.";
-            } else if (amount >= 1000) {
-                return "Provides full term tuition, uniforms, books, and daily hot meals for 10 underprivileged children.";
-            } else if (amount >= 500) {
-                return "Supplies 2 weeks of warm street-outreach meals and safe night shelter beds for 20 unhoused neighbors.";
-            } else {
-                return "Provides 1 month of full nutrition, school supplies, and wellness care for 5 vulnerable children.";
-            }
-        }
+      tierButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tierButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
 
-        // Select a preset donation tier button
-        function selectAmount(amount, btnElement) {
-            selectedAmount = amount;
-            document.getElementById('customAmount').value = amount;
-            document.getElementById('amountError').classList.add('hidden');
-
-            document.querySelectorAll('.tier-btn').forEach(btn => {
-                btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
-                if (!btn.innerText.includes('20,000')) {
-                    btn.classList.add('border-slate-200', 'text-navy-900');
-                }
-            });
-
-            if (btnElement) {
-                btnElement.classList.remove('border-slate-200', 'bg-amber-50/60');
-                btnElement.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
-            }
-
-            updateDonationUI();
-        }
-
-        // Handle custom input typing ($250 minimum enforcement)
-        function handleCustomInput(val) {
-            const num = parseFloat(val);
-            document.querySelectorAll('.tier-btn').forEach(btn => {
-                btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
-                if (!btn.innerText.includes('20,000')) {
-                    btn.classList.add('border-slate-200', 'text-navy-900');
-                }
-            });
-
-            if (isNaN(num) || num < 250) {
-                document.getElementById('amountError').classList.remove('hidden');
-                selectedAmount = num || 0;
-            } else {
-                document.getElementById('amountError').classList.add('hidden');
-                selectedAmount = num;
-            }
-            updateDonationUI();
-        }
-
-        // Toggle One-Time vs Monthly
-        function setFrequency(freq) {
-            selectedFrequency = freq;
-            const onceBtn = document.getElementById('freqOnce');
-            const monthlyBtn = document.getElementById('freqMonthly');
-
-            if (freq === 'One-Time') {
-                onceBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition';
-                monthlyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
-            } else {
-                monthlyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white shadow-sm transition';
-                onceBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-navy-900 transition';
-            }
-            updateDonationUI();
-        }
-
-        // Refresh button label & impact text
-        function updateDonationUI() {
-            const displayAmt = selectedAmount >= 250 ? selectedAmount.toLocaleString() : '250';
-            document.getElementById('impactDescription').textContent = getImpactText(selectedAmount);
-            document.getElementById('donateSubmitBtn').innerHTML = `
-                <i class="fa-solid fa-lock text-sm"></i>
-                <span>Proceed With $${displayAmt} ${selectedFrequency} Contribution</span>
-            `;
-        }
-
-        // Handle Donation Form Submission & Forward Details to Tawk.to Inbox
-        function handleDonationSubmit(e) {
-            e.preventDefault();
-            const customVal = parseFloat(document.getElementById('customAmount').value);
-            if (isNaN(customVal) || customVal < 250) {
-                document.getElementById('amountError').classList.remove('hidden');
-                document.getElementById('customAmount').focus();
-                return;
-            }
-
-            const name = document.getElementById('donorName').value.trim();
-            const email = document.getElementById('donorEmail').value.trim();
-            const formattedAmt = customVal.toLocaleString();
-
-            // Attach donor pledge metadata directly to the Tawk.to visitor session
-            sendPledgeToTawk(name, email, formattedAmt, selectedFrequency);
-
-            document.getElementById('donationForm').classList.add('hidden');
-            document.getElementById('donationConfirmation').classList.remove('hidden');
-            document.getElementById('confirmationSummary').innerHTML = `
-                Thank you, <strong>${escapeHTML(name)}</strong>. Your <strong>$${formattedAmt} (${selectedFrequency})</strong> sponsorship pledge for <strong>The Melber Hope Foundation</strong> has been logged. Open our live chat desk to coordinate direct transfer details immediately.
-            `;
-        }
-
-        function resetDonationForm() {
-            document.getElementById('donationConfirmation').classList.add('hidden');
-            document.getElementById('donationForm').classList.remove('hidden');
-        }
-
-        // Video Modal Controls
-        function openVideoModal() {
-            const modal = document.getElementById('videoModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // Real Tawk.to Live Chat Controls (No fake bot replies)
-        function showChatToast() {
-            const toast = document.getElementById('chatStatusToast');
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 4500);
-        }
-
-        function openLiveChat() {
-            try {
-                if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
-                    window.Tawk_API.maximize();
-                } else {
-                    showChatToast();
-                    setTimeout(() => {
-                        if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
-                            window.Tawk_API.maximize();
-                        }
-                    }, 1200);
-                }
-            } catch (err) {
-                showChatToast();
-            }
-        }
-
-        function sendPledgeToTawk(name, email, formattedAmt, frequency) {
-            try {
-                if (window.Tawk_API) {
-                    if (typeof window.Tawk_API.setAttributes === 'function') {
-                        window.Tawk_API.setAttributes({
-                            name: name,
-                            email: email,
-                            pledgeAmount: '$' + formattedAmt + ' USD',
-                            pledgeFrequency: frequency
-                        }, function(error) {});
-                    }
-                    if (typeof window.Tawk_API.addEvent === 'function') {
-                        window.Tawk_API.addEvent('Donation_Pledge_Registered', {
-                            donor: name,
-                            email: email,
-                            amount: '$' + formattedAmt + ' USD',
-                            frequency: frequency
-                        }, function(error) {});
-                    }
-                }
-            } catch (err) {
-                // Fail silently if Tawk.to script is still initializing
-            }
-        }
-
-        function openChatWithPledge() {
-            const amt = parseFloat(document.getElementById('customAmount').value || 250).toLocaleString();
-            const name = document.getElementById('donorName').value.trim() || 'Donor';
-            const email = document.getElementById('donorEmail').value.trim() || '';
-            sendPledgeToTawk(name, email, amt, selectedFrequency);
-            openLiveChat();
-        }
-
-        function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                "'": '&#39;',
-                '"': '&quot;'
-            }[tag]));
-        }
-
-        // Close modal on Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeVideoModal();
+          const val = btn.getAttribute("data-amount");
+          if (val === "custom") {
+            amountInput.value = "";
+            amountInput.focus();
+          } else {
+            amountInput.value = val;
+            errorEl.style.display = "none";
+          }
         });
-    </script>
+      });
 
-    <!--Start of Tawk.to Script-->
-    <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/6b16281be2258aa1a445a7df/1k978pbid';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
+      function validateAmount() {
+        const raw = parseFloat(amountInput.value);
+        if (Number.isNaN(raw) || raw < 250) {
+          errorEl.style.display = "block";
+          return null;
+        }
+        errorEl.style.display = "none";
+        return raw;
+      }
+
+      amountInput.addEventListener("input", () => {
+        const currentVal = parseFloat(amountInput.value);
+        tierButtons.forEach((btn) => {
+          const tierVal = btn.getAttribute("data-amount");
+          btn.classList.toggle("active", !Number.isNaN(currentVal) && Number(tierVal) === currentVal);
+        });
+        if (!Number.isNaN(currentVal) && currentVal >= 250) {
+          errorEl.style.display = "none";
+        }
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const validAmount = validateAmount();
+        if (!validAmount) {
+          amountInput.focus();
+          return;
+        }
+
+        const donorName = (nameInput.value || "").trim() || "Supporter";
+        const donorEmail = (emailInput.value || "").trim();
+        const frequency = freqSelect.value || "One-Time";
+        const formattedAmount = "$" + validAmount.toLocaleString("en-US", { maximumFractionDigits: 2 });
+
+        latestPledge = {
+          name: donorName,
+          email: donorEmail,
+          amount: validAmount,
+          formattedAmount: formattedAmount,
+          frequency: frequency
+        };
+
+        summaryText.textContent =
+          donorName +
+          " (" +
+          (donorEmail || "email not provided") +
+          ") selected a " +
+          frequency +
+          " contribution of " +
+          formattedAmount +
+          " for The Melber Hope Foundation. Click below to confirm transfer details in live chat.";
+
+        summaryBox.style.display = "block";
+
+        if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
+          window.MelberTawk.openChat(latestPledge);
+        }
+      });
+
+      const confirmBtn = document.getElementById("confirm-transfer-chat");
+      if (confirmBtn) {
+        confirmBtn.addEventListener("click", () => {
+          const validAmount = validateAmount();
+          const pledgePayload = latestPledge || {
+            name: (nameInput.value || "").trim(),
+            email: (emailInput.value || "").trim(),
+            amount: validAmount || 250,
+            frequency: freqSelect.value || "One-Time"
+          };
+          if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
+            window.MelberTawk.openChat(pledgePayload);
+          }
+        });
+      }
     })();
-    </script>
-    <!--End of Tawk.to Script-->
+  </script>
+
+  <!--Start of Tawk.to Script-->
+  <script type="text/javascript">
+  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+  (function(){
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6b16281be2258aa1a445a7df/1k978pbid';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s0.parentNode.insertBefore(s1,s0);
+  })();
+  </script>
+  <!--End of Tawk.to Script-->
+
+  <script>
+    window.MelberTawk = {
+      openChat: function (pledgeData) {
+        var launch = function () {
+          if (!window.Tawk_API) return;
+          if (pledgeData && typeof window.Tawk_API.setAttributes === "function") {
+            var amountNum = Number(pledgeData.amount || 0);
+            var attrs = {
+              "pledge-amount": amountNum > 0 ? "$" + amountNum.toLocaleString("en-US") : "General Inquiry",
+              "pledge-frequency": String(pledgeData.frequency || "One-Time")
+            };
+            if (pledgeData.name) attrs.name = String(pledgeData.name);
+            if (pledgeData.email) attrs.email = String(pledgeData.email);
+
+            window.Tawk_API.setAttributes(attrs, function (err) {
+              if (!err && typeof window.Tawk_API.addEvent === "function") {
+                window.Tawk_API.addEvent("donation-pledge-started", {
+                  amount: attrs["pledge-amount"],
+                  frequency: attrs["pledge-frequency"]
+                });
+              }
+            });
+          }
+          if (typeof window.Tawk_API.maximize === "function") {
+            window.Tawk_API.maximize();
+          }
+        };
+
+        if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
+          launch();
+        } else {
+          var prevOnLoad = window.Tawk_API ? window.Tawk_API.onLoad : null;
+          window.Tawk_API = window.Tawk_API || {};
+          window.Tawk_API.onLoad = function () {
+            if (typeof prevOnLoad === "function") prevOnLoad();
+            launch();
+          };
+        }
+      }
+    };
+
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest("[data-open-tawk], .open-tawk-chat");
+      if (!trigger || trigger.id === "confirm-transfer-chat") return;
+      e.preventDefault();
+
+      var nameEl = document.getElementById("donor-name");
+      var emailEl = document.getElementById("donor-email");
+      var amountEl = document.getElementById("donation-amount");
+      var freqEl = document.getElementById("donation-frequency");
+
+      window.MelberTawk.openChat({
+        name: nameEl ? nameEl.value.trim() : "",
+        email: emailEl ? emailEl.value.trim() : "",
+        amount: amountEl ? amountEl.value.trim() : "",
+        frequency: freqEl ? freqEl.value : "One-Time"
+      });
+    });
+  </script>
 </body>
 </html>
-```
