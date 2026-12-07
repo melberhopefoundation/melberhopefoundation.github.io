@@ -86,7 +86,7 @@
             <div class="hidden sm:flex items-center gap-4 text-slate-400">
                 <span>100% Direct Field Allocation</span>
                 <span>&bull;</span>
-                <button onclick="toggleChat(true)" class="text-gold-400 hover:underline font-medium">Speak with a Coordinator</button>
+                <button type="button" onclick="openLiveChat()" class="text-gold-400 hover:underline font-medium">Speak with a Coordinator</button>
             </div>
         </div>
     </div>
@@ -119,7 +119,7 @@
 
             <!-- Action Buttons -->
             <div class="flex items-center gap-2.5">
-                <button onclick="toggleChat(true)" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 text-navy-900 text-sm font-semibold hover:bg-slate-50 transition">
+                <button type="button" onclick="openLiveChat()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 text-navy-900 text-sm font-semibold hover:bg-slate-50 transition">
                     <i class="fa-regular fa-comment-dots text-gold-600"></i>
                     <span>Message Us</span>
                 </button>
@@ -171,12 +171,12 @@
 
                     <!-- Styled Interactive Video Briefing Preview (Active until MP4 is added) -->
                     <div id="videoPlaceholderOverlay" onclick="openVideoModal()" class="cursor-pointer relative w-full h-full flex flex-col items-center justify-center text-center p-6">
-                        <!-- Background High-Res Image -->
+                        <!-- Background High-Res Image with Resilient SVG Fallback -->
                         <img 
-                            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1400&q=80" 
-                            onerror="this.src='https://placehold.co/1280x720/0F1E32/D4A33E?text=The+Melber+Hope+Foundation'"
-                            alt="Children smiling during Melber Hope Foundation community outreach" 
-                            class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition duration-700"
+                            src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1400" 
+                            onerror="handleImgFallback(this, 'The Melber Hope Foundation — Field Briefing')"
+                            alt="Melber Hope Foundation community outreach and child support" 
+                            class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-700"
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-navy-900/30"></div>
 
@@ -214,7 +214,7 @@
                         <span>Verified Humanitarian Initiative &bull; Direct Donor Transparency</span>
                     </div>
                     <div class="flex items-center gap-3 w-full sm:w-auto justify-center">
-                        <button onclick="toggleChat(true)" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition text-xs sm:text-sm">
+                        <button type="button" onclick="openLiveChat()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white font-medium transition text-xs sm:text-sm">
                             <i class="fa-regular fa-message mr-1.5 text-gold-400"></i>Ask a Question
                         </button>
                         <a href="#donate" class="flex-1 sm:flex-initial text-center px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold transition text-xs sm:text-sm">
@@ -265,11 +265,11 @@
         <div class="grid md:grid-cols-3 gap-8">
             <!-- Pillar 1 -->
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative">
+                <div class="h-52 overflow-hidden relative bg-navy-900">
                     <img 
-                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" 
-                        onerror="this.src='https://placehold.co/800x500/162942/FFFFFF?text=Child+Education'"
-                        alt="Children learning in classroom" 
+                        src="https://images.pexels.com/photos/8613089/pexels-photo-8613089.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                        onerror="handleImgFallback(this, 'Child Education & Nutrition')"
+                        alt="Children learning and reading together" 
                         class="w-full h-full object-cover"
                     >
                     <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
@@ -286,11 +286,11 @@
 
             <!-- Pillar 2 -->
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative">
+                <div class="h-52 overflow-hidden relative bg-navy-900">
                     <img 
-                        src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" 
-                        onerror="this.src='https://placehold.co/800x500/162942/FFFFFF?text=Shelter+Outreach'"
-                        alt="Volunteers packing food and relief supplies" 
+                        src="https://images.pexels.com/photos/6994982/pexels-photo-6994982.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                        onerror="handleImgFallback(this, 'Transitional Shelter & Warmth')"
+                        alt="Volunteers organizing food and relief supplies" 
                         class="w-full h-full object-cover"
                     >
                     <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
@@ -307,11 +307,11 @@
 
             <!-- Pillar 3 -->
             <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition flex flex-col">
-                <div class="h-52 overflow-hidden relative">
+                <div class="h-52 overflow-hidden relative bg-navy-900">
                     <img 
-                        src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=80" 
-                        onerror="this.src='https://placehold.co/800x500/162942/FFFFFF?text=Community+Care'"
-                        alt="Hands holding together in solidarity" 
+                        src="https://images.pexels.com/photos/6646917/pexels-photo-6646917.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                        onerror="handleImgFallback(this, 'Essential Medical & Family Aid')"
+                        alt="Community care and humanitarian aid distribution" 
                         class="w-full h-full object-cover"
                     >
                     <span class="absolute top-3 left-3 bg-navy-900/90 text-gold-400 text-xs font-semibold px-3 py-1 rounded-full">
@@ -342,11 +342,11 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-white group relative aspect-[4/5]">
+                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
                     <img 
-                        src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=700&q=80" 
-                        onerror="this.src='https://placehold.co/600x750/0F1E32/D4A33E?text=Youth+Program'"
-                        alt="Young child smiling outdoors" 
+                        src="https://images.pexels.com/photos/8363026/pexels-photo-8363026.jpeg?auto=compress&cs=tinysrgb&w=700" 
+                        onerror="handleImgFallback(this, 'Nutrition Drive')"
+                        alt="Young child smiling outdoors during meal program" 
                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     >
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
@@ -355,11 +355,11 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-white group relative aspect-[4/5]">
+                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
                     <img 
-                        src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=80" 
-                        onerror="this.src='https://placehold.co/600x750/0F1E32/D4A33E?text=Early+Learning'"
-                        alt="Happy child participating in learning activity" 
+                        src="https://images.pexels.com/photos/8422207/pexels-photo-8422207.jpeg?auto=compress&cs=tinysrgb&w=700" 
+                        onerror="handleImgFallback(this, 'Early Learning')"
+                        alt="Children engaged in classroom learning" 
                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     >
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
@@ -368,11 +368,11 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-white group relative aspect-[4/5]">
+                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
                     <img 
-                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=80" 
-                        onerror="this.src='https://placehold.co/600x750/0F1E32/D4A33E?text=Community+Support'"
-                        alt="Community group supporting one another" 
+                        src="https://images.pexels.com/photos/6995247/pexels-photo-6995247.jpeg?auto=compress&cs=tinysrgb&w=700" 
+                        onerror="handleImgFallback(this, 'Shelter Initiative')"
+                        alt="Community support and shelter care package" 
                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     >
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
@@ -381,11 +381,11 @@
                     </div>
                 </div>
 
-                <div class="rounded-2xl overflow-hidden shadow-sm bg-white group relative aspect-[4/5]">
+                <div class="rounded-2xl overflow-hidden shadow-sm bg-navy-900 group relative aspect-[4/5]">
                     <img 
-                        src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=700&q=80" 
-                        onerror="this.src='https://placehold.co/600x750/0F1E32/D4A33E?text=Outreach+Team'"
-                        alt="Outreach volunteers working together" 
+                        src="https://images.pexels.com/photos/6646919/pexels-photo-6646919.jpeg?auto=compress&cs=tinysrgb&w=700" 
+                        onerror="handleImgFallback(this, 'Field Coordination')"
+                        alt="Field outreach team delivering community aid" 
                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                     >
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/90 via-navy-950/40 to-transparent p-4 text-white">
@@ -435,7 +435,7 @@
                         </div>
                         <div class="flex items-center gap-2.5">
                             <i class="fa-solid fa-circle-check text-gold-400"></i>
-                            <span>Need wire or custom transfer details? <button type="button" onclick="toggleChat(true)" class="text-gold-400 underline font-semibold">Chat with us</button></span>
+                            <span>Need wire or custom transfer details? <button type="button" onclick="openLiveChat()" class="text-gold-400 underline font-semibold">Chat with us</button></span>
                         </div>
                     </div>
                 </div>
@@ -562,7 +562,7 @@
                     Connect directly with our foundation outreach team for wire instructions, project updates, or partnership inquiries.
                 </p>
             </div>
-            <button onclick="toggleChat(true)" class="shrink-0 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center gap-2.5">
+            <button type="button" onclick="openLiveChat()" class="shrink-0 px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center gap-2.5">
                 <i class="fa-solid fa-comments"></i>
                 <span>Open Direct Chat Desk</span>
             </button>
@@ -587,7 +587,7 @@
                     <a href="#mission" class="hover:text-white transition">Our Programs</a>
                     <a href="#gallery" class="hover:text-white transition">Impact</a>
                     <a href="#donate" class="hover:text-white transition">Donate</a>
-                    <button onclick="toggleChat(true)" class="hover:text-gold-400 transition">Direct Message</button>
+                    <button type="button" onclick="openLiveChat()" class="hover:text-gold-400 transition">Direct Message</button>
                 </div>
             </div>
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
@@ -598,7 +598,7 @@
     </footer>
 
     <!-- =================================================================== -->
-    <!-- POP-UP VIDEO BRIEFING MODAL (Opens on Click or Optional Auto-Focus) -->
+    <!-- POP-UP VIDEO BRIEFING MODAL (Opens on Click)                      -->
     <!-- =================================================================== -->
     <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/90 backdrop-blur-md p-4">
         <div class="relative w-full max-w-4xl bg-navy-900 rounded-2xl border border-white/15 shadow-2xl overflow-hidden">
@@ -608,7 +608,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
                     <h3 class="font-serif font-bold text-white text-sm sm:text-base">The Melber Hope Foundation &mdash; Official Field Briefing</h3>
                 </div>
-                <button onclick="closeVideoModal()" aria-label="Close Video Modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                <button type="button" onclick="closeVideoModal()" aria-label="Close Video Modal" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -620,9 +620,10 @@
                 Replace the placeholder content inside this div with your <video controls autoplay> tag!
                 -->
                 <img 
-                    src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80" 
+                    src="https://images.pexels.com/photos/6646918/pexels-photo-6646918.jpeg?auto=compress&cs=tinysrgb&w=1200" 
+                    onerror="handleImgFallback(this, 'The Melber Hope Foundation')"
                     alt="Foundation outreach preview" 
-                    class="absolute inset-0 w-full h-full object-cover opacity-30"
+                    class="absolute inset-0 w-full h-full object-cover opacity-35"
                 >
                 <div class="relative z-10 max-w-lg">
                     <div class="w-14 h-14 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center mx-auto mb-4 text-xl">
@@ -636,7 +637,7 @@
                         <a href="#donate" onclick="closeVideoModal()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-sm transition">
                             Proceed to Support ($250+)
                         </a>
-                        <button onclick="closeVideoModal(); toggleChat(true);" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
+                        <button type="button" onclick="closeVideoModal(); openLiveChat();" class="px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition">
                             Message Coordinator
                         </button>
                     </div>
@@ -645,75 +646,9 @@
         </div>
     </div>
 
-    <!-- =================================================================== -->
-    <!-- FLOATING LIVE CHAT & DIRECT MESSAGING WIDGET                        -->
-    <!-- =================================================================== -->
-    <div class="fixed bottom-5 right-5 z-50">
-        <!-- Floating Trigger Button -->
-        <button id="chatLauncher" onclick="toggleChat()" aria-label="Chat with Foundation Team" class="flex items-center gap-3 bg-navy-900 hover:bg-navy-800 text-white px-4 py-3.5 rounded-full shadow-2xl border border-gold-400/40 transition transform hover:scale-105">
-            <div class="relative">
-                <i class="fa-solid fa-comment-dots text-gold-400 text-xl"></i>
-                <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-navy-900"></span>
-            </div>
-            <span class="font-semibold text-sm pr-1">Chat With Us</span>
-        </button>
-
-        <!-- Expandable Chat Drawer -->
-        <div id="chatDrawer" class="hidden w-[340px] sm:w-[380px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex-col">
-            <!-- Chat Header -->
-            <div class="bg-navy-900 text-white px-4 py-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400">
-                        <i class="fa-solid fa-headset"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-sm leading-tight">Melber Hope Desk</h4>
-                        <p class="text-[11px] text-emerald-400 flex items-center gap-1.5 mt-0.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            Coordinator Online
-                        </p>
-                    </div>
-                </div>
-                <button onclick="toggleChat(false)" aria-label="Minimize Chat" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-            </div>
-
-            <!-- Chat Messages Feed -->
-            <div id="chatMessages" class="p-4 h-72 overflow-y-auto bg-slate-50 space-y-3 text-sm">
-                <!-- Initial Welcome Message -->
-                <div class="flex flex-col items-start">
-                    <div class="bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm max-w-[85%]">
-                        Welcome to <strong>The Melber Hope Foundation</strong>. If you have questions about our field activities, shelter programs, or how to send a contribution, leave a message right here.
-                    </div>
-                    <span class="text-[10px] text-slate-400 mt-1 ml-1">Foundation Support &bull; Just now</span>
-                </div>
-            </div>
-
-            <!-- Quick Prompt Chips -->
-            <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
-                <button type="button" onclick="sendQuickPrompt('How can I send a donation?')" class="shrink-0 text-[11px] bg-slate-100 hover:bg-slate-200 text-navy-900 font-medium px-2.5 py-1 rounded-full transition">
-                    How to donate?
-                </button>
-                <button type="button" onclick="sendQuickPrompt('Tell me more about the children outreach.')" class="shrink-0 text-[11px] bg-slate-100 hover:bg-slate-200 text-navy-900 font-medium px-2.5 py-1 rounded-full transition">
-                    Outreach details
-                </button>
-            </div>
-
-            <!-- Chat Input Form -->
-            <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
-                <input 
-                    type="text" 
-                    id="chatInput" 
-                    placeholder="Write a message to our team..." 
-                    class="flex-1 text-sm px-3.5 py-2 rounded-xl bg-slate-100 focus:bg-white border border-transparent focus:border-navy-900 outline-none transition"
-                    required
-                >
-                <button type="submit" aria-label="Send Message" class="w-9 h-9 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 flex items-center justify-center shrink-0 transition">
-                    <i class="fa-solid fa-paper-plane text-xs"></i>
-                </button>
-            </form>
-        </div>
+    <!-- Subtle Non-Blocking Status Toast (Shown only if chat widget is still connecting) -->
+    <div id="chatStatusToast" class="fixed bottom-24 right-5 z-50 hidden max-w-xs bg-navy-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl border border-gold-400/40">
+        Connecting to live coordinator desk... Please tap the chat icon in the bottom-right corner if it does not open automatically.
     </div>
 
     <!-- INTERACTIVE LOGIC -->
@@ -721,6 +656,13 @@
         // State variables
         let selectedAmount = 250;
         let selectedFrequency = 'One-Time';
+
+        // Guaranteed inline SVG fallback so no broken image icon ever appears
+        function handleImgFallback(imgElement, labelText) {
+            imgElement.onerror = null;
+            const safeLabel = encodeURIComponent(labelText || 'The Melber Hope Foundation');
+            imgElement.src = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230F1E32'/%3E%3Cstop offset='100%25' stop-color='%23162942'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ccircle cx='400' cy='250' r='48' fill='%23D4A33E' fill-opacity='0.18' stroke='%23D4A33E' stroke-width='2'/%3E%3Ctext x='400' y='345' font-family='Georgia, serif' font-size='22' fill='%23FAF9F6' text-anchor='middle'%3E${safeLabel}%3C/text%3E%3Ctext x='400' y='378' font-family='sans-serif' font-size='13' fill='%23D4A33E' letter-spacing='3' text-anchor='middle'%3ETHE MELBER HOPE FOUNDATION%3C/text%3E%3C/svg%3E`;
+        }
 
         // Impact descriptions mapped to high-tier amounts
         function getImpactText(amount) {
@@ -747,7 +689,6 @@
             document.getElementById('customAmount').value = amount;
             document.getElementById('amountError').classList.add('hidden');
 
-            // Reset button styles
             document.querySelectorAll('.tier-btn').forEach(btn => {
                 btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
                 if (!btn.innerText.includes('20,000')) {
@@ -755,7 +696,6 @@
                 }
             });
 
-            // Highlight active button
             if (btnElement) {
                 btnElement.classList.remove('border-slate-200', 'bg-amber-50/60');
                 btnElement.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
@@ -810,7 +750,7 @@
             `;
         }
 
-        // Handle Donation Form Submission
+        // Handle Donation Form Submission & Forward Details to Tawk.to Inbox
         function handleDonationSubmit(e) {
             e.preventDefault();
             const customVal = parseFloat(document.getElementById('customAmount').value);
@@ -821,7 +761,11 @@
             }
 
             const name = document.getElementById('donorName').value.trim();
+            const email = document.getElementById('donorEmail').value.trim();
             const formattedAmt = customVal.toLocaleString();
+
+            // Attach donor pledge metadata directly to the Tawk.to visitor session
+            sendPledgeToTawk(name, email, formattedAmt, selectedFrequency);
 
             document.getElementById('donationForm').classList.add('hidden');
             document.getElementById('donationConfirmation').classList.remove('hidden');
@@ -848,78 +792,63 @@
             modal.classList.remove('flex');
         }
 
-        // Live Chat Drawer Controls
-        function toggleChat(forceState) {
-            const drawer = document.getElementById('chatDrawer');
-            const launcher = document.getElementById('chatLauncher');
-            const isHidden = drawer.classList.contains('hidden');
-            const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+        // Real Tawk.to Live Chat Controls (No fake bot replies)
+        function showChatToast() {
+            const toast = document.getElementById('chatStatusToast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
 
-            if (shouldOpen) {
-                drawer.classList.remove('hidden');
-                drawer.classList.add('flex');
-                launcher.classList.add('hidden');
-                setTimeout(() => document.getElementById('chatInput').focus(), 100);
-            } else {
-                drawer.classList.add('hidden');
-                drawer.classList.remove('flex');
-                launcher.classList.remove('hidden');
+        function openLiveChat() {
+            try {
+                if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
+                    window.Tawk_API.maximize();
+                } else {
+                    showChatToast();
+                    setTimeout(() => {
+                        if (window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
+                            window.Tawk_API.maximize();
+                        }
+                    }, 1200);
+                }
+            } catch (err) {
+                showChatToast();
+            }
+        }
+
+        function sendPledgeToTawk(name, email, formattedAmt, frequency) {
+            try {
+                if (window.Tawk_API) {
+                    if (typeof window.Tawk_API.setAttributes === 'function') {
+                        window.Tawk_API.setAttributes({
+                            name: name,
+                            email: email,
+                            pledgeAmount: '$' + formattedAmt + ' USD',
+                            pledgeFrequency: frequency
+                        }, function(error) {});
+                    }
+                    if (typeof window.Tawk_API.addEvent === 'function') {
+                        window.Tawk_API.addEvent('Donation_Pledge_Registered', {
+                            donor: name,
+                            email: email,
+                            amount: '$' + formattedAmt + ' USD',
+                            frequency: frequency
+                        }, function(error) {});
+                    }
+                }
+            } catch (err) {
+                // Fail silently if Tawk.to script is still initializing
             }
         }
 
         function openChatWithPledge() {
             const amt = parseFloat(document.getElementById('customAmount').value || 250).toLocaleString();
             const name = document.getElementById('donorName').value.trim() || 'Donor';
-            toggleChat(true);
-            appendMessage(`Hi, I'm ${name}. I just registered a $${amt} (${selectedFrequency}) contribution pledge and would like transfer instructions.`, 'user');
-            triggerCoordinatorReply(`Thank you ${name}! We have received your $${amt} pledge notice. A field coordinator is reviewing your message now to share our direct foundation transfer details.`);
-        }
-
-        function sendQuickPrompt(text) {
-            appendMessage(text, 'user');
-            if (text.toLowerCase().includes('donate')) {
-                triggerCoordinatorReply("You can select any sponsorship tier starting from $250 in our Support section, or leave your preferred contact here and our coordinator will send direct transfer instructions.");
-            } else {
-                triggerCoordinatorReply("Our current field operations focus on daily hot meals, school sponsorships for orphaned children, and transitional shelter beds. Watch the Field Briefing video at the top of the page for our latest update.");
-            }
-        }
-
-        function handleChatSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('chatInput');
-            const msg = input.value.trim();
-            if (!msg) return;
-
-            appendMessage(msg, 'user');
-            input.value = '';
-            triggerCoordinatorReply("Thank you for reaching out to The Melber Hope Foundation. Your message has been routed to our field coordinator—we will reply shortly.");
-        }
-
-        function appendMessage(text, sender) {
-            const feed = document.getElementById('chatMessages');
-            const wrapper = document.createElement('div');
-            wrapper.className = sender === 'user' ? 'flex flex-col items-end' : 'flex flex-col items-start';
-
-            const bubble = document.createElement('div');
-            bubble.className = sender === 'user'
-                ? 'bg-navy-900 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm max-w-[85%]'
-                : 'bg-white border border-slate-200 text-slate-700 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm max-w-[85%]';
-            bubble.textContent = text;
-
-            const meta = document.createElement('span');
-            meta.className = 'text-[10px] text-slate-400 mt-1 mx-1';
-            meta.textContent = sender === 'user' ? 'You • Sent' : 'Melber Hope Coordinator • Just now';
-
-            wrapper.appendChild(bubble);
-            wrapper.appendChild(meta);
-            feed.appendChild(wrapper);
-            feed.scrollTop = feed.scrollHeight;
-        }
-
-        function triggerCoordinatorReply(replyText) {
-            setTimeout(() => {
-                appendMessage(replyText, 'bot');
-            }, 650);
+            const email = document.getElementById('donorEmail').value.trim() || '';
+            sendPledgeToTawk(name, email, amt, selectedFrequency);
+            openLiveChat();
         }
 
         function escapeHTML(str) {
@@ -937,6 +866,20 @@
             if (e.key === 'Escape') closeVideoModal();
         });
     </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+    s1.async=true;
+    s1.src='https://embed.tawk.to/6b16281be2258aa1a445a7df/1k978pbid';
+    s1.charset='UTF-8';
+    s1.setAttribute('crossorigin','*');
+    s0.parentNode.insertBefore(s1,s0);
+    })();
+    </script>
+    <!--End of Tawk.to Script-->
 </body>
 </html>
 ```
