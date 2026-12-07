@@ -35,7 +35,7 @@
       --border: #E5DEC9;
       --success: #166534;
       --danger: #B91C1C;
-      --shadow: 0 18px 45px rgba(11, 25, 44, 0.12);
+      --shadow: 0 18px 45px rgba(11, 25, 44, 0.11);
       --radius: 16px;
     }
 
@@ -80,14 +80,14 @@
       padding: 0 20px;
     }
 
-    /* Top Bar */
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       background: rgba(11, 25, 44, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(200, 157, 84, 0.22);
+      border-bottom: 1px solid rgba(200, 157, 84, 0.24);
       color: var(--white);
     }
 
@@ -103,6 +103,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .brand-mark {
@@ -121,9 +122,12 @@
 
     .brand-text strong {
       display: block;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-text span {
@@ -150,7 +154,8 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -160,9 +165,9 @@
       gap: 8px;
       border: none;
       border-radius: 10px;
-      padding: 12px 18px;
+      padding: 11px 16px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
@@ -184,12 +189,18 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
+    .btn-outline-navy {
+      background: var(--white);
+      color: var(--navy);
+      border: 1.5px solid var(--navy);
+    }
+
     .btn-navy {
       background: var(--navy);
       color: var(--white);
     }
 
-    /* Hero & Video Briefing */
+    /* Hero */
     .hero {
       background: radial-gradient(circle at top right, rgba(200, 157, 84, 0.16), transparent 48%),
                   linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 65%, var(--navy-soft) 100%);
@@ -233,7 +244,7 @@
     }
 
     .hero p {
-      font-size: 16px;
+      font-size: 15.5px;
       color: rgba(255, 255, 255, 0.84);
       max-width: 540px;
       margin-bottom: 24px;
@@ -266,7 +277,7 @@
       color: rgba(255, 255, 255, 0.72);
     }
 
-    /* Video Briefing Card */
+    /* Briefing Card */
     .briefing-card {
       background: var(--navy-deep);
       border: 1px solid rgba(200, 157, 84, 0.3);
@@ -282,9 +293,10 @@
       padding: 12px 16px;
       background: rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--gold-light);
       font-weight: 600;
+      letter-spacing: 0.05em;
     }
 
     .video-stage {
@@ -304,7 +316,7 @@
     .video-overlay-note {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(6, 16, 29, 0.92), rgba(6, 16, 29, 0.45));
+      background: linear-gradient(to top, rgba(6, 16, 29, 0.94), rgba(6, 16, 29, 0.42));
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -320,7 +332,7 @@
 
     .video-overlay-note p {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
       margin-bottom: 0;
     }
 
@@ -330,7 +342,7 @@
     }
 
     .section-head {
-      max-width: 640px;
+      max-width: 660px;
       margin-bottom: 36px;
     }
 
@@ -452,7 +464,7 @@
       background: var(--white);
       color: var(--navy);
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -532,7 +544,36 @@
     .pledge-summary p {
       font-size: 13px;
       color: #1f2937;
+      margin-bottom: 10px;
+    }
+
+    .pledge-message-box {
+      width: 100%;
+      min-height: 88px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #86efac;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.5;
       margin-bottom: 12px;
+      resize: vertical;
+    }
+
+    .pledge-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .status-toast {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--success);
+      margin-top: 8px;
+      min-height: 18px;
     }
 
     .info-stack {
@@ -559,6 +600,19 @@
       margin-bottom: 12px;
     }
 
+    .impact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .impact-list li {
+      padding-left: 14px;
+      border-left: 2.5px solid var(--gold);
+    }
+
     /* Footer */
     footer {
       background: var(--navy-deep);
@@ -578,6 +632,9 @@
     @media (min-width: 640px) {
       .tier-grid {
         grid-template-columns: repeat(4, 1fr);
+      }
+      .pledge-actions {
+        grid-template-columns: 1fr 1.3fr;
       }
       .footer-inner {
         flex-direction: row;
@@ -681,7 +738,7 @@
             />
             <div class="video-overlay-note">
               <h3>Field Video Briefing</h3>
-              <p>Our latest outreach video briefing is being finalized for upload. Use the live chat desk or review our active programs below.</p>
+              <p>Our latest outreach briefing is being finalized for upload. Review our active programs below or connect directly with our coordinator desk in live chat.</p>
             </div>
           </div>
         </div>
@@ -752,7 +809,7 @@
         <div class="section-head">
           <div class="section-kicker">Contribution Tiers</div>
           <h2>Sponsor Outreach ($250 Minimum)</h2>
-          <p>Select a preset contribution tier or enter a custom amount from $250 up to $20,000+ to log your pledge and connect with our live chat desk.</p>
+          <p>Select a preset tier or enter a custom amount from $250 up to $20,000+ to generate your pledge summary and confirm transfer details directly in live chat.</p>
         </div>
 
         <div class="donate-layout">
@@ -782,7 +839,7 @@
                 value="250"
                 required
               />
-              <div class="hint-note">Minimum contribution is $250. Higher amounts ($20,000 or above) are welcome.</div>
+              <div class="hint-note">Minimum contribution is $250. Contributions of $20,000 or higher are welcome.</div>
               <div class="error-msg" id="amount-error">Please enter an amount of at least $250 USD.</div>
             </div>
 
@@ -800,7 +857,7 @@
                 type="text"
                 id="donor-name"
                 name="donorName"
-                placeholder="Enter your name"
+                placeholder="Enter your full name"
                 required
               />
             </div>
@@ -823,24 +880,43 @@
             <div class="pledge-summary" id="pledge-summary">
               <h4>Contribution Pledge Prepared</h4>
               <p id="pledge-summary-text"></p>
-              <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-tawk style="width: 100%;">
-                Confirm Transfer in Live Chat
-              </button>
+              <label for="pledge-chat-message" style="display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:5px;">
+                Message to Send in Live Chat (Copy &amp; Paste into Chat Box):
+              </label>
+              <textarea id="pledge-chat-message" class="pledge-message-box" readonly></textarea>
+              <div class="pledge-actions">
+                <button type="button" class="btn btn-outline-navy" id="copy-pledge-btn">
+                  Copy Pledge Message
+                </button>
+                <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-tawk>
+                  Confirm Transfer in Live Chat
+                </button>
+              </div>
+              <div class="status-toast" id="pledge-status-toast"></div>
             </div>
           </form>
 
           <div class="info-stack">
             <div class="info-box">
               <h3>Direct Coordinator Desk</h3>
-              <p>Have questions before contributing or need transfer coordination? Open the live chat desk and our team will respond directly.</p>
+              <p>Have questions before contributing or need transfer coordination? Open the live chat desk and our coordinator will reply directly.</p>
               <button type="button" class="btn btn-navy open-tawk-chat" data-open-tawk>
                 Open Live Chat Desk
               </button>
             </div>
 
             <div class="info-box">
-              <h3>Clear, Direct Communication</h3>
-              <p>Every inquiry sent through the live chat widget routes straight to our coordinator desk so you can speak with a real person rather than an automated script.</p>
+              <h3>Tier Allocation Guide</h3>
+              <ul class="impact-list">
+                <li><strong>$250 – $1,000:</strong> Classroom study kits, notebooks, and meal packs for children.</li>
+                <li><strong>$2,500 – $5,000:</strong> Multi-family food relief and essential care bundles.</li>
+                <li><strong>$10,000 – $20,000+:</strong> Larger outreach drives and sustained community support.</li>
+              </ul>
+            </div>
+
+            <div class="info-box">
+              <h3>Real Human Follow-Up</h3>
+              <p style="margin-bottom:0;">Messages sent in the live chat widget stay in your coordinator inbox without automated bot replies so you can respond directly.</p>
             </div>
           </div>
         </div>
@@ -882,6 +958,9 @@
       const form = document.getElementById("donation-form");
       const summaryBox = document.getElementById("pledge-summary");
       const summaryText = document.getElementById("pledge-summary-text");
+      const pledgeMsgBox = document.getElementById("pledge-chat-message");
+      const copyBtn = document.getElementById("copy-pledge-btn");
+      const statusToast = document.getElementById("pledge-status-toast");
       const nameInput = document.getElementById("donor-name");
       const emailInput = document.getElementById("donor-email");
       const freqSelect = document.getElementById("donation-frequency");
@@ -912,6 +991,36 @@
         }
         errorEl.style.display = "none";
         return raw;
+      }
+
+      function buildPledgeMessage(data) {
+        const formattedAmount = "$" + Number(data.amount).toLocaleString("en-US", { maximumFractionDigits: 2 });
+        return [
+          "Hello Melber Hope Foundation Desk, I would like to confirm a contribution pledge:",
+          "Name: " + (data.name || "Supporter"),
+          "Email: " + (data.email || "Not provided"),
+          "Amount: " + formattedAmount + " USD (" + (data.frequency || "One-Time") + ")",
+          "Please share transfer confirmation details."
+        ].join("\n");
+      }
+
+      function copyPledgeText(text) {
+        if (!text) return Promise.resolve(false);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          return navigator.clipboard.writeText(text).then(() => true).catch(() => fallbackCopy(text));
+        }
+        return Promise.resolve(fallbackCopy(text));
+      }
+
+      function fallbackCopy(text) {
+        try {
+          pledgeMsgBox.focus();
+          pledgeMsgBox.select();
+          const ok = document.execCommand("copy");
+          return ok;
+        } catch (_) {
+          return false;
+        }
       }
 
       amountInput.addEventListener("input", () => {
@@ -946,33 +1055,71 @@
           frequency: frequency
         };
 
+        const chatMessage = buildPledgeMessage(latestPledge);
+        pledgeMsgBox.value = chatMessage;
+
         summaryText.textContent =
           donorName +
           " (" +
           (donorEmail || "email not provided") +
-          ") selected a " +
+          ") registered a " +
           frequency +
-          " contribution of " +
+          " pledge of " +
           formattedAmount +
-          " for The Melber Hope Foundation. Click below to confirm transfer details in live chat.";
+          ". Copy the message below and paste it into the live chat box so our coordinator receives your details directly.";
 
         summaryBox.style.display = "block";
+        statusToast.textContent = "";
+
+        copyPledgeText(chatMessage).then((copied) => {
+          statusToast.textContent = copied
+            ? "Pledge message copied to clipboard—paste it into the open chat box and send."
+            : "Tap 'Copy Pledge Message' below, then paste it into the live chat box.";
+        });
 
         if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
           window.MelberTawk.openChat(latestPledge);
         }
       });
 
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const validAmount = validateAmount();
+          const currentData = latestPledge || {
+            name: (nameInput.value || "").trim() || "Supporter",
+            email: (emailInput.value || "").trim(),
+            amount: validAmount || 250,
+            frequency: freqSelect.value || "One-Time"
+          };
+          const msg = pledgeMsgBox.value || buildPledgeMessage(currentData);
+          pledgeMsgBox.value = msg;
+          copyPledgeText(msg).then((copied) => {
+            statusToast.textContent = copied
+              ? "Copied! Paste it into the live chat window and hit send."
+              : "Select the text in the box above and copy it manually.";
+          });
+        });
+      }
+
       const confirmBtn = document.getElementById("confirm-transfer-chat");
       if (confirmBtn) {
         confirmBtn.addEventListener("click", () => {
           const validAmount = validateAmount();
           const pledgePayload = latestPledge || {
-            name: (nameInput.value || "").trim(),
+            name: (nameInput.value || "").trim() || "Supporter",
             email: (emailInput.value || "").trim(),
             amount: validAmount || 250,
             frequency: freqSelect.value || "One-Time"
           };
+          const msg = pledgeMsgBox.value || buildPledgeMessage(pledgePayload);
+          pledgeMsgBox.value = msg;
+
+          copyPledgeText(msg).then((copied) => {
+            statusToast.textContent = copied
+              ? "Live chat opened & pledge message copied—paste it into the chat box and send."
+              : "Live chat opened—copy the message above and paste it into the chat box.";
+          });
+
           if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
             window.MelberTawk.openChat(pledgePayload);
           }
