@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Melber Hope Foundation | Restoring Dignity &amp; Future</title>
-  <meta name="description" content="The Melber Hope Foundation supports vulnerable children and unhoused individuals through nourishment, education, and community outreach." />
+  <meta name="description" content="The Melber Hope Foundation supports vulnerable children and unhoused individuals through daily meals, learning essentials, and direct community outreach." />
 
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website" />
@@ -22,7 +22,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Crisp Live Chat -->
-  <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="6880c271-de62-4fcf-a1f3-1d93bfabb761";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+  <script type="text/javascript">
+    window.$crisp = [];
+    window.CRISP_WEBSITE_ID = "6880c271-de62-4fcf-a1f3-1d93bfabb761";
+    (function () {
+      var d = document;
+      var s = d.createElement("script");
+      s.src = "https://client.crisp.chat/l.js";
+      s.async = 1;
+      d.getElementsByTagName("head")[0].appendChild(s);
+    })();
+  </script>
 
   <style>
     :root {
@@ -496,7 +506,8 @@
     }
 
     .field-group input,
-    .field-group select {
+    .field-group select,
+    .field-group textarea {
       width: 100%;
       padding: 12px 14px;
       border-radius: 10px;
@@ -508,7 +519,8 @@
     }
 
     .field-group input:focus,
-    .field-group select:focus {
+    .field-group select:focus,
+    .field-group textarea:focus {
       outline: none;
       border-color: var(--navy);
     }
@@ -557,7 +569,7 @@
 
     .pledge-message-box {
       width: 100%;
-      min-height: 88px;
+      min-height: 98px;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #86efac;
@@ -807,7 +819,7 @@
         <div class="section-head">
           <div class="section-kicker">Contribution Tiers</div>
           <h2>Sponsor Outreach ($250 Minimum)</h2>
-          <p>Select a preset tier or enter a custom amount from $250 up to $20,000+ to generate your pledge summary and confirm transfer details directly in live chat.</p>
+          <p>Select a preset tier or enter a custom amount from $250 up to $20,000+ to send your pledge summary directly into live chat and confirm transfer details with our desk.</p>
         </div>
 
         <div class="donate-layout">
@@ -871,23 +883,33 @@
               />
             </div>
 
+            <div class="field-group">
+              <label for="donor-note">Optional Note or Focus Area</label>
+              <textarea
+                id="donor-note"
+                name="donorNote"
+                rows="2"
+                placeholder="Optional: schooling kits, meal packs, shelter essentials, or preferred transfer question"
+              ></textarea>
+            </div>
+
             <button type="submit" class="btn btn-navy" style="width: 100%; padding: 14px 18px;">
               Register Pledge &amp; Open Live Chat
             </button>
 
             <div class="pledge-summary" id="pledge-summary">
-              <h4>Contribution Pledge Prepared</h4>
+              <h4>Contribution Pledge Prepared &amp; Sent</h4>
               <p id="pledge-summary-text"></p>
               <label for="pledge-chat-message" style="display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:5px;">
-                Message to Send in Live Chat (Copy &amp; Paste into Chat Box):
+                Pledge Summary Sent to Live Chat (Backup Copy):
               </label>
               <textarea id="pledge-chat-message" class="pledge-message-box" readonly></textarea>
               <div class="pledge-actions">
                 <button type="button" class="btn btn-outline-navy" id="copy-pledge-btn">
-                  Copy Pledge Message
+                  Copy Pledge Summary
                 </button>
                 <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-chat>
-                  Confirm Transfer in Live Chat
+                  Open Chat &amp; Resend Pledge
                 </button>
               </div>
               <div class="status-toast" id="pledge-status-toast"></div>
@@ -950,7 +972,7 @@
     }
 
     window.MelberChat = {
-      openChat: function (pledgeData) {
+      openChat: function (pledgeData, autoMessage) {
         window.$crisp = window.$crisp || [];
         if (pledgeData) {
           if (pledgeData.name) {
@@ -960,19 +982,23 @@
             window.$crisp.push(["set", "user:email", [String(pledgeData.email)]]);
           }
           var amountNum = Number(pledgeData.amount || 0);
+          var sessionEntries = [
+            ["page_url", window.location.href]
+          ];
           if (amountNum > 0) {
             var formatted = "$" + amountNum.toLocaleString("en-US", { maximumFractionDigits: 2 });
-            window.$crisp.push([
-              "set",
-              "session:data",
-              [[
-                ["pledge_amount", formatted],
-                ["pledge_type", String(pledgeData.frequency || "One-Time")]
-              ]]
-            ]);
+            sessionEntries.push(["pledge_amount", formatted]);
+            sessionEntries.push(["pledge_type", String(pledgeData.frequency || "One-Time")]);
           }
+          if (pledgeData.note) {
+            sessionEntries.push(["donor_note", String(pledgeData.note)]);
+          }
+          window.$crisp.push(["set", "session:data", [sessionEntries]]);
         }
         window.$crisp.push(["do", "chat:open"]);
+        if (autoMessage) {
+          window.$crisp.push(["do", "message:send", ["text", String(autoMessage)]]);
+        }
       }
     };
 
@@ -989,6 +1015,7 @@
       const nameInput = document.getElementById("donor-name");
       const emailInput = document.getElementById("donor-email");
       const freqSelect = document.getElementById("donation-frequency");
+      const noteInput = document.getElementById("donor-note");
 
       let latestPledge = null;
 
@@ -1020,13 +1047,17 @@
 
       function buildPledgeMessage(data) {
         const formattedAmount = "$" + Number(data.amount).toLocaleString("en-US", { maximumFractionDigits: 2 });
-        return [
-          "Hello Melber Hope Foundation Desk, I would like to confirm a contribution pledge:",
-          "Name: " + (data.name || "Supporter"),
-          "Email: " + (data.email || "Not provided"),
-          "Amount: " + formattedAmount + " USD (" + (data.frequency || "One-Time") + ")",
-          "Please share transfer confirmation details."
-        ].join("\n");
+        const lines = [
+          "New Contribution Pledge — The Melber Hope Foundation",
+          "• Name: " + (data.name || "Supporter"),
+          "• Email: " + (data.email || "Not provided"),
+          "• Amount: " + formattedAmount + " USD (" + (data.frequency || "One-Time") + ")"
+        ];
+        if (data.note) {
+          lines.push("• Note: " + data.note);
+        }
+        lines.push("Please share transfer confirmation details.");
+        return lines.join("\n");
       }
 
       function copyPledgeText(text) {
@@ -1069,6 +1100,7 @@
         const donorName = (nameInput.value || "").trim() || "Supporter";
         const donorEmail = (emailInput.value || "").trim();
         const frequency = freqSelect.value || "One-Time";
+        const donorNote = (noteInput ? noteInput.value : "").trim();
         const formattedAmount = "$" + validAmount.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
         latestPledge = {
@@ -1076,7 +1108,8 @@
           email: donorEmail,
           amount: validAmount,
           formattedAmount: formattedAmount,
-          frequency: frequency
+          frequency: frequency,
+          note: donorNote
         };
 
         const chatMessage = buildPledgeMessage(latestPledge);
@@ -1090,18 +1123,13 @@
           frequency +
           " pledge of " +
           formattedAmount +
-          ". Copy the message below and paste it into the live chat box so our coordinator receives your details directly.";
+          ". Your pledge summary was sent straight into the live chat desk.";
 
         summaryBox.style.display = "block";
-        statusToast.textContent = "";
+        statusToast.textContent = "Pledge sent directly to the live chat desk!";
 
-        copyPledgeText(chatMessage).then((copied) => {
-          statusToast.textContent = copied
-            ? "Pledge message copied to clipboard—paste it into the open chat box and send."
-            : "Tap 'Copy Pledge Message' below, then paste it into the live chat box.";
-        });
-
-        window.MelberChat.openChat(latestPledge);
+        copyPledgeText(chatMessage);
+        window.MelberChat.openChat(latestPledge, chatMessage);
       });
 
       if (copyBtn) {
@@ -1111,13 +1139,14 @@
             name: (nameInput.value || "").trim() || "Supporter",
             email: (emailInput.value || "").trim(),
             amount: validAmount || 250,
-            frequency: freqSelect.value || "One-Time"
+            frequency: freqSelect.value || "One-Time",
+            note: (noteInput ? noteInput.value : "").trim()
           };
           const msg = pledgeMsgBox.value || buildPledgeMessage(currentData);
           pledgeMsgBox.value = msg;
           copyPledgeText(msg).then((copied) => {
             statusToast.textContent = copied
-              ? "Copied! Paste it into the live chat window and hit send."
+              ? "Pledge summary copied to clipboard."
               : "Select the text in the box above and copy it manually.";
           });
         });
@@ -1131,18 +1160,14 @@
             name: (nameInput.value || "").trim() || "Supporter",
             email: (emailInput.value || "").trim(),
             amount: validAmount || 250,
-            frequency: freqSelect.value || "One-Time"
+            frequency: freqSelect.value || "One-Time",
+            note: (noteInput ? noteInput.value : "").trim()
           };
           const msg = pledgeMsgBox.value || buildPledgeMessage(pledgePayload);
           pledgeMsgBox.value = msg;
+          statusToast.textContent = "Live chat opened and pledge summary sent.";
 
-          copyPledgeText(msg).then((copied) => {
-            statusToast.textContent = copied
-              ? "Live chat opened & pledge message copied—paste it into the chat box and send."
-              : "Live chat opened—copy the message above and paste it into the chat box.";
-          });
-
-          window.MelberChat.openChat(pledgePayload);
+          window.MelberChat.openChat(pledgePayload, msg);
         });
       }
 
@@ -1155,7 +1180,8 @@
           name: nameInput ? nameInput.value.trim() : "",
           email: emailInput ? emailInput.value.trim() : "",
           amount: amountInput ? amountInput.value.trim() : "",
-          frequency: freqSelect ? freqSelect.value : "One-Time"
+          frequency: freqSelect ? freqSelect.value : "One-Time",
+          note: noteInput ? noteInput.value.trim() : ""
         });
       });
     })();
