@@ -21,6 +21,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+  <!-- Crisp Live Chat -->
+  <script type="text/javascript">
+    window.$crisp = [];
+    window.CRISP_WEBSITE_ID = "6880c271-de62-4fcf-a1f8-1d03bfabb761";
+    (function () {
+      var d = document;
+      var s = d.createElement("script");
+      s.src = "https://client.crisp.chat/l.js";
+      s.async = 1;
+      d.getElementsByTagName("head")[0].appendChild(s);
+    })();
+  </script>
+
   <style>
     :root {
       --navy: #0B192C;
@@ -682,7 +695,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-outline-light open-tawk-chat" data-open-tawk>Chat With Us</button>
+        <button type="button" class="btn btn-outline-light open-live-chat" data-open-chat>Chat With Us</button>
         <a href="#donate" class="btn btn-gold">Donate</a>
       </div>
     </div>
@@ -701,7 +714,7 @@
 
           <div class="hero-cta-row">
             <a href="#donate" class="btn btn-gold">Make a Contribution ($250+)</a>
-            <button type="button" class="btn btn-outline-light open-tawk-chat" data-open-tawk>Speak With Our Desk</button>
+            <button type="button" class="btn btn-outline-light open-live-chat" data-open-chat>Speak With Our Desk</button>
           </div>
 
           <div class="hero-metrics">
@@ -890,7 +903,7 @@
                 <button type="button" class="btn btn-outline-navy" id="copy-pledge-btn">
                   Copy Pledge Message
                 </button>
-                <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-tawk>
+                <button type="button" class="btn btn-gold" id="confirm-transfer-chat" data-open-chat>
                   Confirm Transfer in Live Chat
                 </button>
               </div>
@@ -902,7 +915,7 @@
             <div class="info-box">
               <h3>Direct Coordinator Desk</h3>
               <p>Have questions before contributing or need transfer coordination? Open the live chat desk and our coordinator will reply directly.</p>
-              <button type="button" class="btn btn-navy open-tawk-chat" data-open-tawk>
+              <button type="button" class="btn btn-navy open-live-chat" data-open-chat>
                 Open Live Chat Desk
               </button>
             </div>
@@ -917,8 +930,8 @@
             </div>
 
             <div class="info-box">
-              <h3>Real Human Follow-Up</h3>
-              <p style="margin-bottom:0;">Messages sent in the live chat widget stay in your coordinator inbox without automated bot replies so you can respond directly.</p>
+              <h3>Persistent Direct Follow-Up</h3>
+              <p style="margin-bottom:0;">Your conversation remains open in our coordinator desk even if you leave the page—so our reply will be waiting right inside the chat window or your email.</p>
             </div>
           </div>
         </div>
@@ -933,7 +946,7 @@
       </div>
       <div>
         <a href="#top" style="margin-right: 16px;">Back to Top</a>
-        <a href="javascript:void(0)" class="open-tawk-chat" data-open-tawk>Live Chat</a>
+        <a href="javascript:void(0)" class="open-live-chat" data-open-chat>Live Chat</a>
       </div>
     </div>
   </footer>
@@ -952,6 +965,33 @@
         "%3Ctext x='400' y='280' fill='%23FFFFFF' fill-opacity='0.8' font-family='sans-serif' font-size='18' text-anchor='middle'%3E" + safeLabel + "%3C/text%3E" +
         "%3C/svg%3E";
     }
+
+    window.MelberChat = {
+      openChat: function (pledgeData) {
+        window.$crisp = window.$crisp || [];
+        if (pledgeData) {
+          if (pledgeData.name) {
+            window.$crisp.push(["set", "user:nickname", [String(pledgeData.name)]]);
+          }
+          if (pledgeData.email) {
+            window.$crisp.push(["set", "user:email", [String(pledgeData.email)]]);
+          }
+          var amountNum = Number(pledgeData.amount || 0);
+          if (amountNum > 0) {
+            var formatted = "$" + amountNum.toLocaleString("en-US", { maximumFractionDigits: 2 });
+            window.$crisp.push([
+              "set",
+              "session:data",
+              [[
+                ["pledge_amount", formatted],
+                ["pledge_type", String(pledgeData.frequency || "One-Time")]
+              ]]
+            ]);
+          }
+        }
+        window.$crisp.push(["do", "chat:open"]);
+      }
+    };
 
     (function () {
       const tierButtons = document.querySelectorAll("#tier-buttons .tier-btn");
@@ -1078,9 +1118,7 @@
             : "Tap 'Copy Pledge Message' below, then paste it into the live chat box.";
         });
 
-        if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
-          window.MelberTawk.openChat(latestPledge);
-        }
+        window.MelberChat.openChat(latestPledge);
       });
 
       if (copyBtn) {
@@ -1121,86 +1159,23 @@
               : "Live chat opened—copy the message above and paste it into the chat box.";
           });
 
-          if (window.MelberTawk && typeof window.MelberTawk.openChat === "function") {
-            window.MelberTawk.openChat(pledgePayload);
-          }
+          window.MelberChat.openChat(pledgePayload);
         });
       }
-    })();
-  </script>
 
-  <!--Start of Tawk.to Script-->
-  <script type="text/javascript">
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/6b16281be2258aa1a445a7df/1k978pbid';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
-  })();
-  </script>
-  <!--End of Tawk.to Script-->
+      document.addEventListener("click", function (e) {
+        var trigger = e.target.closest("[data-open-chat], .open-live-chat");
+        if (!trigger || trigger.id === "confirm-transfer-chat") return;
+        e.preventDefault();
 
-  <script>
-    window.MelberTawk = {
-      openChat: function (pledgeData) {
-        var launch = function () {
-          if (!window.Tawk_API) return;
-          if (pledgeData && typeof window.Tawk_API.setAttributes === "function") {
-            var amountNum = Number(pledgeData.amount || 0);
-            var attrs = {
-              "pledge-amount": amountNum > 0 ? "$" + amountNum.toLocaleString("en-US") : "General Inquiry",
-              "pledge-frequency": String(pledgeData.frequency || "One-Time")
-            };
-            if (pledgeData.name) attrs.name = String(pledgeData.name);
-            if (pledgeData.email) attrs.email = String(pledgeData.email);
-
-            window.Tawk_API.setAttributes(attrs, function (err) {
-              if (!err && typeof window.Tawk_API.addEvent === "function") {
-                window.Tawk_API.addEvent("donation-pledge-started", {
-                  amount: attrs["pledge-amount"],
-                  frequency: attrs["pledge-frequency"]
-                });
-              }
-            });
-          }
-          if (typeof window.Tawk_API.maximize === "function") {
-            window.Tawk_API.maximize();
-          }
-        };
-
-        if (window.Tawk_API && typeof window.Tawk_API.maximize === "function") {
-          launch();
-        } else {
-          var prevOnLoad = window.Tawk_API ? window.Tawk_API.onLoad : null;
-          window.Tawk_API = window.Tawk_API || {};
-          window.Tawk_API.onLoad = function () {
-            if (typeof prevOnLoad === "function") prevOnLoad();
-            launch();
-          };
-        }
-      }
-    };
-
-    document.addEventListener("click", function (e) {
-      var trigger = e.target.closest("[data-open-tawk], .open-tawk-chat");
-      if (!trigger || trigger.id === "confirm-transfer-chat") return;
-      e.preventDefault();
-
-      var nameEl = document.getElementById("donor-name");
-      var emailEl = document.getElementById("donor-email");
-      var amountEl = document.getElementById("donation-amount");
-      var freqEl = document.getElementById("donation-frequency");
-
-      window.MelberTawk.openChat({
-        name: nameEl ? nameEl.value.trim() : "",
-        email: emailEl ? emailEl.value.trim() : "",
-        amount: amountEl ? amountEl.value.trim() : "",
-        frequency: freqEl ? freqEl.value : "One-Time"
+        window.MelberChat.openChat({
+          name: nameInput ? nameInput.value.trim() : "",
+          email: emailInput ? emailInput.value.trim() : "",
+          amount: amountInput ? amountInput.value.trim() : "",
+          frequency: freqSelect ? freqSelect.value : "One-Time"
+        });
       });
-    });
+    })();
   </script>
 </body>
 </html>
